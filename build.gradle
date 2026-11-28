@@ -35,16 +35,16 @@ List libsToMerge = [
   'commons-codec:commons-codec:1.21.0', 
   'com.jtattoo:JTattoo:1.6.13', 
   'com.cedarsoftware:json-io:4.32.0', 
-  'org.apache.logging.log4j:log4j-api:2.25.3',
+  'org.apache.logging.log4j:log4j-api:2.25.4',
   'org.knowm.xchart:xchart:3.8.8'
 ]
 
 List annotatingLibsToMerge = [
-  'org.apache.logging.log4j:log4j-core:2.24.3'
+  'org.apache.logging.log4j:log4j-core:2.25.4'
 ]
 
 List libsToShip = [ 
-  'org.bouncycastle:bcprov-jdk18on:1.83' 
+  'org.bouncycastle:bcprov-jdk18on:1.84' 
 ]
 
 repositories {
