@@ -43,7 +43,7 @@ public class ChangeExpenseFrequencyCommand extends AbstractBudgetCommand {
                                          CashFlowFrequency preCommandFrequency, CashFlowFrequency postCommandFrequency) {
     this.model = model;
     this.itemIndex = itemIndex;
-    this.itemDescription = model.getIncomeItems().get(itemIndex).getDescription();
+    this.itemDescription = model.getExpenseItems().get(itemIndex).getDescription();
     this.preCommandFrequency = preCommandFrequency;
     this.postCommandFrequency = postCommandFrequency;
   }
