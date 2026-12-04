@@ -19,11 +19,6 @@ public class NullEncryptionBridge implements IEncryptionBridge {
 	  }
 	
 	@Override
-	public boolean encryptionAvailable() {
-		return false;
-	}
-
-	@Override
 	public String encrypt(char[] password, String content) {
 		return content;
 	}

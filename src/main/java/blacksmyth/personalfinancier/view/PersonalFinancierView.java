@@ -192,8 +192,6 @@ public class PersonalFinancierView implements IPersonalFinancierView {
                 + "<li> Log4j 2.24.3 for logging"
                 + "<li> Json-io 4.32.0 for JSon serialisation"  
                 + "</ul>"
-                + "This application also optionally depends on Bouncy Castle 1.80 for AES-256 password encrypted budget files.<br> "
-                + "Drop the relevant provider jar into the same directory as this application's jar to enable encryption functionality."
                 + "<p><hr><p><br>"
                 + "This project wouldn't be possible without these excellent libraries." + "</body></html>");
         }

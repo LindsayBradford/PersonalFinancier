@@ -13,12 +13,9 @@ package blacksmyth.personalfinancier.dependencies.encryption;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import blacksmyth.general.ReflectionUtilities;
-
 /**
  * A class implementing the 'refined abstraction class' of the Bridge pattern, allowing a bridge 
- * of all needed functionality between the application and the open-source security provider
- * of BouncyCastle (https://www.bouncycastle.org/)
+ * of all needed functionality between the application and the AES-256 encryption supplied by the JDK.
  */
 
 public final class EncryptionBridge implements IEncryptionBridge {
@@ -45,19 +42,8 @@ public final class EncryptionBridge implements IEncryptionBridge {
       return getConcreteBridge().decrypt(password, content);
   }
   
-  @Override
-  public boolean encryptionAvailable() {
-    return ReflectionUtilities.classAvailable(
-        "org.bouncycastle.jce.provider.BouncyCastleProvider"
-    );
-  }
-  
   private IEncryptionBridge getConcreteBridge() {
-    if (encryptionAvailable()) {
-      LOG.info("Found encryption bridge [{}]", BouncyCastleEncryptionBridge.getInstance().getName());
-      return BouncyCastleEncryptionBridge.getInstance();
-    }
-    LOG.info("No encryption bridge found. Using [{}]", NullEncryptionBridge.getInstance().getName());
-    return NullEncryptionBridge.getInstance();
+    LOG.info("Found encryption bridge [{}]", JdkEncryptionBridge.getInstance().getName());
+    return JdkEncryptionBridge.getInstance();
   }
 }

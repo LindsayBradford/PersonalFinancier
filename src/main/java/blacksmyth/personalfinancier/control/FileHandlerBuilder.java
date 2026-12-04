@@ -86,28 +86,24 @@ public final class FileHandlerBuilder {
     
     availableConverters.put("pf", jsonConverter);
     
-    EncryptionBridge bridge = new EncryptionBridge();
+    EncryptedJSonFileConverter<BudgetFileContent> encryptedConverter = 
+        new EncryptedJSonFileConverter<BudgetFileContent>();
     
-    if (bridge.encryptionAvailable()) {
-      EncryptedJSonFileConverter<BudgetFileContent> encryptedConverter = 
-          new EncryptedJSonFileConverter<BudgetFileContent>();
-      
-      encryptedConverter.setView(
-          new PasswordPromptView(parentView)
-      );
-      
-      encryptedConverter.setEncryptionBridge(bridge);
+    encryptedConverter.setView(
+        new PasswordPromptView(parentView)
+    );
+    
+    encryptedConverter.setEncryptionBridge(new EncryptionBridge());
 
-      encryptedConverter.setJSonBridge(
-          new JSonBridge<BudgetFileContent>()
-      );
-      
-      encryptedConverter.setFileSystemBridge(
-          new FileSystemBridge()
-      );
+    encryptedConverter.setJSonBridge(
+        new JSonBridge<BudgetFileContent>()
+    );
+    
+    encryptedConverter.setFileSystemBridge(
+        new FileSystemBridge()
+    );
 
-      availableConverters.put("epf", encryptedConverter);
-    }
+    availableConverters.put("epf", encryptedConverter);
     
     return availableConverters;
   }

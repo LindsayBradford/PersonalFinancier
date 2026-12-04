@@ -12,7 +12,7 @@ java {
 }
 
 project.group = 'blacksmyth.personalfinancier'
-project.version = '0.6'
+project.version = '0.7'
 
 project.ext {
   title = 'PersonalFinancier'
@@ -43,24 +43,18 @@ List annotatingLibsToMerge = [
   'org.apache.logging.log4j:log4j-core:2.25.4'
 ]
 
-List libsToShip = [ 
-  'org.bouncycastle:bcprov-jdk18on:1.84' 
-]
-
 repositories {
    mavenCentral()
 }
 
 configurations {
   mergeLibs
-  shipLibs
 }
 
 dependencies {
   mergeLibs libsToMerge, annotatingLibsToMerge 
-  shipLibs libsToShip
   annotationProcessor annotatingLibsToMerge 
-  implementation libsToMerge, annotatingLibsToMerge, libsToShip
+  implementation libsToMerge, annotatingLibsToMerge
   testImplementation testLibs
   testRuntimeOnly testLibs
 }
@@ -79,8 +73,7 @@ jar {
       'Contact':  project.contact,
       'Built-With': "gradle-${project.getGradle().getGradleVersion()}, groovy-${GroovySystem.getVersion()}",
       'Created-By': "Java SDK ${JavaVersion.current()} (${System.getProperty('java.vendor')})",
-      'Main-Class' : application.mainClass,
-      'Class-Path' : ". " + configurations.shipLibs.collect{ it.getName() }.join(' ')
+      'Main-Class' : application.mainClass
     )
   }
   
@@ -98,7 +91,6 @@ task syncLibs(type: Sync) {
 task distribute(type: Copy) {
   dependsOn jar,syncLibs 
   from jar 
-  from configurations.shipLibs
   into project.distributionDirectory
 }
 
