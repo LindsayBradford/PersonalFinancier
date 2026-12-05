@@ -14,6 +14,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -55,6 +56,10 @@ public class InflationConversionController implements PropertyChangeListener  {
         valueAsDouble.doubleValue()
     );
     
+    if (matchesDisplayedTotal(initialValue, newInitialValue)) {
+      return;
+    }
+    
     initialValue.setTotal(
         newInitialValue
     );
@@ -89,6 +94,10 @@ public class InflationConversionController implements PropertyChangeListener  {
         valueAsDouble.doubleValue()
     );
     
+    if (matchesDisplayedTotal(conversionValue, newValue)) {
+      return;
+    }
+    
     conversionValue.setTotal(
         newValue
     );
@@ -105,6 +114,15 @@ public class InflationConversionController implements PropertyChangeListener  {
       LOG.warn("Conversion date format {} not parsable", conversionDateAsString);
     }
     model.setConversionDate(newConversionDate);
+  }
+
+  /* removes round-trip rounding errors from focus triggers on view */
+  private boolean matchesDisplayedTotal(Money current, BigDecimal candidate) {
+    BigDecimal displayedTotal = current.getTotal().setScale(
+        WidgetFactory.DECIMAL_FORMAT.getMaximumFractionDigits(), 
+        RoundingMode.HALF_EVEN
+    );
+    return candidate.compareTo(displayedTotal) == 0;
   }
 
   @Override
